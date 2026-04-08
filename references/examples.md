@@ -4,50 +4,95 @@ Use these examples as minimal working patterns for the `translate-xml` skill.
 
 ## OpenClaw usage examples
 
-These examples show the kind of user requests that should trigger the skill inside OpenClaw.
+These examples show explicit OpenClaw-style invocations for the skill.
 
-### Example A: Translate one XML file
+### Example A: Basic command
+
+```text
+/translate-xml input/capitulo.xml
+```
+
+Expected behaviour:
+
+- translate reader-facing Spanish text into academic British English
+- preserve XML structure
+- return valid XML
+- use Fast mode by default
+
+### Example B: Fast command intent
+
+```text
+/translate-xml input/capitulo.xml --fast
+```
+
+Expected behaviour:
+
+- prioritise turnaround time
+- avoid unnecessary review steps
+- deliver a usable translation quickly
+
+### Example C: Full review command
+
+```text
+/translate-xml input/capitulo.xml --full-review
+```
+
+Expected behaviour:
+
+- perform the translation
+- apply stricter review and QA
+- spend more time on terminology and consistency
+
+### Example D: Resumable command
+
+```text
+/translate-xml input/capitulo.xml --cache output/capitulo.cache.json
+```
+
+Expected behaviour:
+
+- save reusable segment translations
+- allow interrupted runs to resume efficiently
+
+### Example E: WordprocessingML fragment
+
+```text
+/translate-xml input/fragmento-word.xml --full-review
+```
+
+Expected behaviour:
+
+- preserve `w:` run structure, bookmarks, and inline formatting
+- consult `references/wordprocessingml.md` if needed
+- preserve structure conservatively
+
+## Natural-language OpenClaw requests
+
+These examples show the kind of user requests that should also trigger the skill inside OpenClaw.
+
+### Example F: Translate one XML file
 
 User request:
 
 > Traduce este archivo XML del español al inglés académico británico, preservando la estructura y devolviendo XML válido.
 
-### Example B: Fast mode by intent
+### Example G: Fast mode by intent
 
 User request:
 
 > Traduce este XML rápido. No necesito perfección editorial; necesito una versión usable ya.
 
-Expected behaviour:
-
-- trigger `translate-xml`
-- use Fast mode by default
-- avoid long commentary
-- deliver valid XML quickly
-
-### Example C: Full review mode by intent
+### Example H: Full review mode by intent
 
 User request:
 
 > Traduce este XML y luego haz una revisión final más estricta de terminología y estilo.
 
-Expected behaviour:
-
-- trigger `translate-xml`
-- perform the translation first
-- apply Full review mode because the user explicitly asked for stricter review
-
-### Example D: WordprocessingML fragment
+### Example I: WordprocessingML fragment by intent
 
 User request:
 
 > Traduce este fragmento `w:` XML sin romper bookmarks, runs ni formato inline.
-
-Expected behaviour:
-
-- trigger `translate-xml`
-- consult `references/wordprocessingml.md` if needed
-- preserve structure conservatively
 
 ## Local CLI examples
 

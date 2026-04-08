@@ -88,13 +88,23 @@ Consult `references/terminology-policy.md` when terminology decisions need to be
 
 The `scripts/` directory contains a lightweight XML-translation pipeline for fast local translation and validation.
 
-- `scripts/main.py` orchestrates parsing, classification, protection, translation, and validation.
+- `scripts/main.py` orchestrates parsing, classification, protection, translation, caching, and validation.
 - `scripts/classifier.py` decides what is translatable and what must stay protected.
 - `scripts/protector.py` shields URLs, paths, code-like strings, math, entities, and references before translation.
-- `scripts/translator.py` defines the translation backend contract and terminology memory.
+- `scripts/translator.py` defines the translation backend contract, terminology memory, and cache-aware translation flow.
+- `scripts/cache.py` stores reusable segment translations for resumable fast runs.
 - `scripts/validator.py` checks XML well-formedness and unresolved placeholders.
 
-Treat this pipeline as a safe scaffold, not as the only valid implementation. Replace the passthrough backend with the actual translation backend when needed. For large files, favour batching, chunking, and resumable passes over monolithic all-or-nothing runs.
+Treat this pipeline as a safe scaffold, not as the only valid implementation. Replace the passthrough backend with the actual translation backend when needed. For large files, favour batching, chunking, resumable passes, and translation caching over monolithic all-or-nothing runs.
+
+### Fast CLI patterns
+
+Use these patterns when speed matters:
+
+- Default fast run: `python scripts/main.py input.xml -o output.xml`
+- Resumable run with explicit cache: `python scripts/main.py input.xml -o output.xml --cache output.cache.json`
+- Fastest possible pass: `python scripts/main.py input.xml -o output.xml --skip-validation`
+- Slower stricter pass: `python scripts/main.py input.xml -o output.xml --full-review`
 
 ## Meet the output requirements
 
@@ -116,6 +126,7 @@ Run stricter terminology and style QA only in Full review mode.
 
 ## Read references only when needed
 
+- `references/examples.md` for concrete usage patterns, fast runs, resumable runs, and review passes
 - `references/xml-edge-cases.md` for mixed content, attributes, entities, CDATA, comments, and inline markup
 - `references/terminology-policy.md` for editorial and terminology conventions
 - `references/wordprocessingml.md` for Microsoft Word XML (`w:`) documents with fragmented runs, bookmarks, and inline formatting

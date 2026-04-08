@@ -3,6 +3,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Dict, Optional
 
+from cache import TranslationCache
+
 
 MASTER_PROMPT = """
 You are a professional academic translator specialising in technical textbooks in computational logic,
@@ -46,9 +48,15 @@ class PassthroughTranslatorBackend(TranslatorBackend):
 
 
 class XMLTranslationEngine:
-    def __init__(self, backend: TranslatorBackend, terminology: Optional[TerminologyMemory] = None) -> None:
+    def __init__(
+        self,
+        backend: TranslatorBackend,
+        terminology: Optional[TerminologyMemory] = None,
+        cache: Optional[TranslationCache] = None,
+    ) -> None:
         self.backend = backend
         self.terminology = terminology or TerminologyMemory()
+        self.cache = cache
 
     def build_prompt(self) -> str:
         glossary_lines = []
@@ -63,5 +71,15 @@ class XMLTranslationEngine:
         return MASTER_PROMPT
 
     def translate(self, text: str) -> str:
+        if self.cache:
+            cached = self.cache.get(text)
+            if cached is not None:
+                return cached
+
         prompt = self.build_prompt()
-        return self.backend.translate_text(text, prompt)
+        translated = self.backend.translate_text(text, prompt)
+
+        if self.cache:
+            self.cache.set(text, translated)
+
+        return translated

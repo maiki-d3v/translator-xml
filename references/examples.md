@@ -2,6 +2,55 @@
 
 Use these examples as minimal working patterns for the `translate-xml` skill.
 
+## OpenClaw usage examples
+
+These examples show the kind of user requests that should trigger the skill inside OpenClaw.
+
+### Example A: Translate one XML file
+
+User request:
+
+> Traduce este archivo XML del español al inglés académico británico, preservando la estructura y devolviendo XML válido.
+
+### Example B: Fast mode by intent
+
+User request:
+
+> Traduce este XML rápido. No necesito perfección editorial; necesito una versión usable ya.
+
+Expected behaviour:
+
+- trigger `translate-xml`
+- use Fast mode by default
+- avoid long commentary
+- deliver valid XML quickly
+
+### Example C: Full review mode by intent
+
+User request:
+
+> Traduce este XML y luego haz una revisión final más estricta de terminología y estilo.
+
+Expected behaviour:
+
+- trigger `translate-xml`
+- perform the translation first
+- apply Full review mode because the user explicitly asked for stricter review
+
+### Example D: WordprocessingML fragment
+
+User request:
+
+> Traduce este fragmento `w:` XML sin romper bookmarks, runs ni formato inline.
+
+Expected behaviour:
+
+- trigger `translate-xml`
+- consult `references/wordprocessingml.md` if needed
+- preserve structure conservatively
+
+## Local CLI examples
+
 ## Example 1: Fast translation of one XML file
 
 User request:
